@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hi</title>
+  <title>KUPAL KABA BOSS?</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Playfair+Display:ital,wght@1,600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Courier+Prime:wght@700&display=swap');
 
     * {
       box-sizing: border-box;
@@ -15,16 +15,17 @@
 
     body {
       background-color: #000000; /* Strict Black */
-      color: #00d4ff; /* Neon Blue */
-      font-family: 'Arial', sans-serif;
+      color: #0080ff; /* Electric Blue */
+      font-family: 'Courier Prime', monospace;
       overflow: hidden;
       height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 20px;
     }
 
-    /* Floating Blue Particles */
+    /* Floating Blue "Non-Romantic" Particles */
     #particles {
       position: fixed;
       top: 0;
@@ -37,87 +38,98 @@
 
     .particle {
       position: absolute;
-      background: #0077ff;
-      border-radius: 50%;
+      color: #0055ff;
+      font-weight: bold;
+      animation: floatUp 6s infinite linear;
       opacity: 0.6;
-      animation: float 8s infinite linear;
     }
 
-    @keyframes float {
-      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    @keyframes floatUp {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
       50% { opacity: 1; }
-      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
     }
 
-    .container {
+    .card {
       position: relative;
       z-index: 10;
-      max-width: 600px;
-      width: 90%;
-      padding: 60px 30px;
-      background: rgba(0, 10, 30, 0.9); /* Deep Blue-Black */
-      border: 2px solid #00d4ff; /* Electric Blue Border */
-      border-radius: 30px;
+      max-width: 500px;
+      width: 100%;
+      background: #000;
+      border: 4px solid #0080ff;
+      padding: 40px 20px;
       text-align: center;
-      box-shadow: 0 0 50px rgba(0, 212, 255, 0.3);
-      animation: fadeIn 2s ease-out;
+      box-shadow: 12px 12px 0px #001a33;
+      animation: glitch 0.5s infinite alternate;
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      100% { transform: translate(2px, -2px); }
     }
 
     h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2.5rem;
-      color: #00d4ff;
-      text-transform: uppercase;
-      letter-spacing: 6px;
+      font-family: 'Bungee', cursive;
+      font-size: 2.2rem;
       margin-bottom: 20px;
-      text-shadow: 0 0 20px #00d4ff;
+      color: #00d4ff;
+      text-shadow: 3px 3px 0px #002244;
     }
 
-    h2 {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      color: #0077ff;
-      margin-bottom: 30px;
-      font-size: 1.8rem;
+    .joke-text {
+      background: #001122;
+      padding: 20px;
+      border: 1px dashed #0080ff;
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+      line-height: 1.5;
     }
 
-    p {
-      font-size: 1.2rem;
-      line-height: 2;
-      color: #b3e5fc;
-      margin-bottom: 40px;
-      font-weight: 300;
+    .status-bar {
+      width: 100%;
+      height: 20px;
+      border: 1px solid #0080ff;
+      margin: 20px 0;
+      position: relative;
     }
 
-    /* Music Control Section */
-    .audio-player {
-      background: #001220;
-      padding: 15px 25px;
-      border-radius: 50px;
-      display: inline-flex;
-      align-items: center;
-      gap: 15px;
-      border: 1px solid #00d4ff;
-      box-shadow: 0 0 15px rgba(0, 212, 255, 0.1);
+    .progress {
+      width: 99%;
+      height: 100%;
+      background: #0080ff;
+      animation: load 3s steps(10);
     }
 
-    .footer {
-      margin-top: 50px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.75rem;
-      color: #0077ff;
-      letter-spacing: 2px;
+    @keyframes load {
+      from { width: 0%; }
+      to { width: 99%; }
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1); }
+    .audio-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #0080ff;
+      color: #000;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
     }
 
-    @media (max-width: 480px) {
-      h1 { font-size: 1.8rem; }
-      h2 { font-size: 1.4rem; }
-      p { font-size: 1rem; }
+    footer {
+      margin-top: 30px;
+      font-size: 0.7rem;
+      color: #004488;
+      text-transform: uppercase;
+    }
+
+    .error-log {
+      text-align: left;
+      font-size: 0.8rem;
+      color: #0055ff;
+      margin-top: 15px;
     }
   </style>
 </head>
@@ -125,55 +137,56 @@
 
   <div id="particles"></div>
 
-  <div class="container">
-    <h1>Happy Valentine's</h1>
-    <h2>Family</h2>
-
-    <p>
-      This year, the hearts are blue and the vibes are cool.<br>
-      To the people who bring light to the dark:<br>
-      Thank you for being part of my journey.
-    </p>
-
-    <div class="audio-player">
-      <span style="font-size: 0.7rem; font-family: 'Orbitron';">🔊 SOUND ON:</span>
-      <audio id="bgMusic" controls loop style="height: 30px;">
-        <source src="https://www.bensound.com/bensound-music/bensound-buddy.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
-      </audio>
+  <div class="card">
+    <h1>HAPPY V-DAY</h1>
+    
+    <div class="joke-text">
+      Roses are blue,<br>
+      Violets are blue,<br>
+      My social life is 404...<br>
+      But at least I have you!
     </div>
 
-    <div class="footer">AUTHENTIC CONNECTIONS • 2026</div>
+    <div style="font-size: 0.9rem; margin-bottom: 5px;">FRIENDSHIP_LOAD_STATUS:</div>
+    <div class="status-bar">
+      <div class="progress"></div>
+    </div>
+
+    <div class="error-log">
+      > Checking for romance... [FAILED]<br>
+      > Checking for pizza... [SUCCESS]<br>
+      > Initializing "Bestie_Mode.exe"...
+    </div>
+
+    <div class="audio-badge" onclick="document.getElementById('bgm').play()">
+      🔊 UNMUTE AWKWARD MUSIC
+    </div>
+    
+    <audio id="bgm" loop>
+      <source src="https://www.bensound.com/bensound-music/bensound-funny-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <footer>SYS_ERROR: Too_Many_Snacks_Detected</footer>
   </div>
 
   <script>
-    // Create blue floating particles
-    function createParticles() {
+    function spawnParticles() {
       const container = document.getElementById('particles');
-      for (let i = 0; i < 35; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        
-        const size = Math.random() * 5 + 2 + 'px';
-        particle.style.width = size;
-        particle.style.height = size;
-        
-        particle.style.left = Math.random() * 100 + 'vw';
-        particle.style.animationDuration = (Math.random() * 5 + 5) + 's';
-        particle.style.animationDelay = Math.random() * 5 + 's';
-        
-        container.appendChild(particle);
+      const icons = ['🍕', '🎮', '🛸', '🌮', '💎', '🍟'];
+      
+      for (let i = 0; i < 25; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.innerText = icons[Math.floor(Math.random() * icons.length)];
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        p.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        p.style.animationDelay = Math.random() * 5 + 's';
+        container.appendChild(p);
       }
     }
-
-    createParticles();
-
-    // Auto-play hint
-    window.addEventListener('click', () => {
-      const music = document.getElementById('bgMusic');
-      music.volume = 0.4;
-      music.play();
-    }, { once: true });
+    spawnParticles();
   </script>
+
 </body>
 </html>
